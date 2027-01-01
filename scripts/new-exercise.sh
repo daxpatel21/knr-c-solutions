@@ -15,6 +15,12 @@ if [[ $# -ne 2 ]]; then
     exit 1
 fi
 
+if [[ ! $1 =~ ^[1-9][0-9]*$ || ! $2 =~ ^[1-9][0-9]*$ ]]; then
+    echo "Use positive integers without leading zeros, e.g. 1 6." >&2
+    exit 1
+fi
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 CHAPTER=$(printf "%02d" "$1")
 EXERCISE="$2"
 TARGET="ex-${1}-${EXERCISE}"
@@ -24,7 +30,13 @@ SRC_DIR="${EX_DIR}/src"
 BIN_DIR="${EX_DIR}/bin"
 
 # ---- Create directories -----------------------------------------------------
-mkdir -p "${SRC_DIR}" "${BIN_DIR}"
+mkdir -p "${CH_DIR}"
+if [[ -e "$EX_DIR" || -L "$EX_DIR" ]]; then
+    echo "Exercise already exists at $EX_DIR. No files changed." >&2
+    exit 1
+fi
+mkdir "$EX_DIR"
+mkdir "${SRC_DIR}" "${BIN_DIR}"
 
 # ---- Create chapter Makefile if missing -------------------------------------
 CH_MK="${CH_DIR}/Makefile"
@@ -94,8 +106,8 @@ cat > "${SRC_FILE}" <<CSRC
 
 int main(void)
 {
-    /* TODO */
-    return 0;
+	/* TODO */
+	return 0;
 }
 CSRC
 echo "Created ${SRC_FILE}"

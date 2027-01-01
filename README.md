@@ -1,337 +1,187 @@
 # K&R C Solutions
 
-> Complete solutions to all exercises from **The C Programming Language** (2nd Edition)
-> by Brian W. Kernighan & Dennis M. Ritchie — written in clean, commented C99.
+I'm working through *The C Programming Language*, 2nd edition, by Brian W.
+Kernighan and Dennis M. Ritchie. Each exercise has its own C99 program and
+Makefile so you can run it on its own.
 
-```
- _  ___  ____     ____
-| |/ / |/ /\ \   / /  |  The C Programming Language
-| ' /| ' /  \ \ / /|  |  Kernighan & Ritchie — 2nd Edition
-| . \|  <    \ V / |  |  All exercises, chapter by chapter
-|_|\_\_|\_\   \_/  |__|
-```
+**Chapter 1 · A Tutorial Introduction · 9 of 24 exercises complete**
 
----
+[Run your first program](#quick-start) · [Browse the solutions](#chapter-1) ·
+[Build commands](#build-and-run) · [Vim shortcuts](#vim-shortcuts) ·
+[Add an exercise](#add-an-exercise)
 
-## Table of Contents
+## Quick start
 
-- [About](#about)
-- [Prerequisites](#prerequisites)
-- [Quick Start](#quick-start)
-- [Repository Structure](#repository-structure)
-- [How to Build and Run](#how-to-build-and-run)
-- [Creating a New Exercise](#creating-a-new-exercise)
-- [Code Style](#code-style)
-- [Progress](#progress)
-- [Contributing](#contributing)
-- [Resources](#resources)
+### 1. Install the tools on Ubuntu
 
----
-
-## About
-
-This repository works through every exercise in K&R — one of the most important
-books ever written about programming. Each solution is:
-
-- **Self-contained** — one folder, one source file, one binary.
-- **Commented** — explains *what* and *why*, not just *how*.
-- **Compilable** — every exercise has its own `Makefile`.
-- **Beginner-friendly** — written for people learning C for the first time.
-
----
-
-## Prerequisites
-
-You need a Linux/macOS system (or WSL on Windows) with the following tools.
-
-### Ubuntu / Debian (one command)
+Open a terminal. Git downloads the repository, GCC compiles the C code,
+and Make runs the build commands.
 
 ```bash
-sudo apt-get update && sudo apt-get install -y gcc make vim git clang-format valgrind gdb curl
+sudo apt update
+sudo apt install build-essential git
 ```
 
-### macOS (Homebrew)
+### 2. Download the repository
 
 ```bash
-brew install gcc make vim git clang-format
-```
-
-### Verify installation
-
-```bash
-gcc  --version   # should print gcc 11+ or similar
-make --version   # should print GNU Make 4+
-vim  --version   # should print VIM 8+ or 9+
-git  --version
-```
-
----
-
-## Quick Start
-
-```bash
-# 1. Clone the repo
-git clone https://github.com/<your-username>/knr-c-solutions.git
+git clone https://github.com/daxpatel21/knr-c-solutions.git
 cd knr-c-solutions
-
-# 2. Run setup (installs Vim plugins, makes scripts executable)
-bash scripts/setup.sh
-
-# 3. Build and run your first exercise
-cd ch-01/ex-1-1
-make run
 ```
 
-Expected output:
+If you already have a copy, open a terminal in the folder containing this README.
+Run the remaining commands from that folder.
 
+### 3. Run your first program
+
+```bash
+make -s -C ch-01/ex-1-1 run
 ```
+
+You should see
+
+```text
 hello, world
 ```
 
----
+The `-C` option tells Make which folder to use. The `-s` option hides the
+build commands so you can focus on the program's output.
 
-## Repository Structure
+### 4. Try a program that reads input
 
-```
-knr-c-solutions/
-│
-├── ch-01/                    ← Chapter 1: A Tutorial Introduction
-│   ├── ex-1-1/               ← Exercise 1-1
-│   │   ├── src/
-│   │   │   └── ex-1-1.c      ← Source code
-│   │   ├── bin/              ← Compiled binary (git-ignored)
-│   │   └── Makefile          ← Build this exercise
-│   ├── ex-1-2/
-│   │   └── ...
-│   └── Makefile              ← Build all of chapter 1
-│
-├── ch-02/                    ← Chapter 2: Types, Operators and Expressions
-│   └── ...
-│
-├── scripts/
-│   ├── new-exercise.sh       ← Scaffold a new exercise instantly
-│   └── setup.sh              ← One-time environment setup
-│
-├── .clang-format             ← Consistent code formatting rules
-├── .gitignore
-├── .vimrc                    ← Vim config for C development
-├── Makefile                  ← Build every exercise at once
-└── README.md
-```
-
-### Naming Convention
-
-| Thing | Convention | Example |
-|---|---|---|
-| Chapter folder | `ch-XX` (zero-padded) | `ch-01`, `ch-12` |
-| Exercise folder | `ex-CH-EX` | `ex-1-6`, `ex-2-10` |
-| Source file | `ex-CH-EX.c` | `ex-1-6.c` |
-| Binary | `ex-CH-EX` (inside `bin/`) | `bin/ex-1-6` |
-
----
-
-## How to Build and Run
-
-### Single exercise
+Exercise 1-9 turns consecutive spaces into one space. The pipe (`|`) sends
+the text from `printf` to the program.
 
 ```bash
-cd ch-01/ex-1-1
-make        # compiles → bin/ex-1-1
-make run    # compiles + runs
-make clean  # removes bin/
+printf 'hello     world\n' | make -s -C ch-01/ex-1-9 run
 ```
 
-### Entire chapter
+```text
+hello world
+```
+
+To type your own input, run `make -s -C ch-01/ex-1-9 run`. Type a line,
+press Enter, then press Ctrl+D on an empty line to finish.
+
+## Chapter 1
+
+Try an exercise in the book first, then follow its link to compare approaches.
+
+| Exercise | Topic |
+| --- | --- |
+| [1-1](ch-01/ex-1-1/src/ex-1-1.c) | Hello, world and [six compiler experiments](ch-01/ex-1-1/src/) |
+| [1-2](ch-01/ex-1-2/src/ex-1-2.c) | Unrecognized escape sequences |
+| [1-3](ch-01/ex-1-3/src/ex-1-3.c) | Add a heading to a temperature table |
+| [1-4](ch-01/ex-1-4/src/ex-1-4.c) | Convert Celsius to Fahrenheit |
+| [1-5](ch-01/ex-1-5/src/ex-1-5.c) | Print a temperature table in reverse order |
+| [1-6](ch-01/ex-1-6/src/ex-1-6.c) | Check the result of `getchar() != EOF` |
+| [1-7](ch-01/ex-1-7/src/ex-1-7.c) | Print the value of `EOF` |
+| [1-8](ch-01/ex-1-8/src/ex-1-8.c) | Count spaces, tabs and newlines |
+| [1-9](ch-01/ex-1-9/src/ex-1-9.c) | Replace consecutive spaces with one space |
+
+## Build and run
+
+```text
+ch-01/                  Chapter 1
+├── Makefile            Builds the chapter
+└── ex-1-9/             One exercise
+    ├── Makefile        Builds and runs this exercise
+    ├── src/ex-1-9.c    Source code
+    └── bin/ex-1-9      Executable created by Make and ignored by Git
+```
+
+| Command | What it does |
+| --- | --- |
+| `make -C ch-01/ex-1-9` | Compile one exercise |
+| `make -C ch-01/ex-1-9 run` | Rebuild if needed and run |
+| `make -C ch-01/ex-1-9 clean` | Remove this exercise's generated binaries |
+| `make ch-01` | Build Chapter 1 |
+| `make all` | Build every chapter |
+| `make clean` | Remove generated binaries across all chapters |
+
+The Makefiles use `gcc -Wall -Wextra -Wpedantic -std=c99 -g` to enable warnings
+and include debugging information. **Exercise 1-2 intentionally triggers a GCC
+warning** about the unknown escape sequence `\c`.
+
+The normal build skips the `exp-*.c` files in Exercise 1-1. Some deliberately
+fail to compile. To see GCC's diagnostic for a missing semicolon, run
 
 ```bash
-make ch-01  # builds every exercise in chapter 1
+make -C ch-01/ex-1-1 TARGET=exp-no-semicolon
 ```
 
-### Everything
+## Vim shortcuts
+
+Vim and clang-format are optional. Install them on Ubuntu with
 
 ```bash
-make all    # builds every exercise in the repo
-make clean  # removes all binaries
+sudo apt install vim clang-format
 ```
 
-### Compiler flags used
-
-```
-gcc -Wall -Wextra -Wpedantic -std=c99 -g
-```
-
-| Flag | What it does |
-|---|---|
-| `-Wall` | Enable most common warnings |
-| `-Wextra` | Enable extra warnings |
-| `-Wpedantic` | Strict ISO C compliance |
-| `-std=c99` | Use C99 standard |
-| `-g` | Include debug symbols |
-
----
-
-## Creating a New Exercise
-
-Use the scaffold script — it creates the folder, `Makefile`, and stub `.c` file
-automatically:
+To try the [project shortcuts](scripts/knr.vim) for one session, run
 
 ```bash
-# Scaffold exercise 1-6
-bash scripts/new-exercise.sh 1 6
-
-# Scaffold exercise 3-5
-bash scripts/new-exercise.sh 3 5
+vim -S scripts/knr.vim -c 'edit ch-01/ex-1-9/src/ex-1-9.c'
 ```
 
-Output:
-
-```
-Created ch-01/ex-1-6/Makefile
-Created ch-01/ex-1-6/src/ex-1-6.c
-
-✓ Scaffolded ex-1-6 in ch-01/ex-1-6
-  Edit: ch-01/ex-1-6/src/ex-1-6.c
-  Build: cd ch-01/ex-1-6 && make
-  Run:   cd ch-01/ex-1-6 && make run
-```
-
-Then open the file in Vim and write your solution:
-
-```bash
-vim ch-01/ex-1-6/src/ex-1-6.c
-```
-
-Inside Vim: press **F5** to compile, **F6** to run, **F4** to clean.
-
----
-
-## Code Style
-
-All code follows K&R style with 4-space indentation.
-
-Format any file automatically:
-
-```bash
-clang-format -i ch-01/ex-1-1/src/ex-1-1.c
-```
-
-Format everything at once:
-
-```bash
-find . -name "*.c" | xargs clang-format -i
-```
-
-### Header comment (every `.c` file)
-
-```c
-/*
- * K&R — The C Programming Language, 2nd Edition
- * Chapter 1, Exercise 1-1
- *
- * Run the "hello, world" program on your system.
- *
- * Author : Your Name
- * Date   : YYYY-MM-DD
- */
-```
-
----
-
-## Progress
-
-| Chapter | Title | Exercises | Done |
-|---|---|---|---|
-| 1 | A Tutorial Introduction | 24 | 🔲 0 / 24 |
-| 2 | Types, Operators and Expressions | 10 | 🔲 0 / 10 |
-| 3 | Control Flow | 6 | 🔲 0 / 6 |
-| 4 | Functions and Program Structure | 14 | 🔲 0 / 14 |
-| 5 | Pointers and Arrays | 20 | 🔲 0 / 20 |
-| 6 | Structures | 7 | 🔲 0 / 7 |
-| 7 | Input and Output | 9 | 🔲 0 / 9 |
-| 8 | The UNIX System Interface | 8 | 🔲 0 / 8 |
-
-> Update this table as you complete exercises.
-
----
-
-## Vim Quick Reference
+Press Esc to enter normal mode before using a shortcut.
 
 | Key | Action |
-|---|---|
-| `F5` | Compile (make all) |
-| `F6` | Run (make run) |
-| `F4` | Clean (make clean) |
-| `Ctrl-N` | Toggle file tree |
-| `Ctrl-P` | Fuzzy file finder |
-| `gc` | Comment/uncomment line |
-| `:sp file` | Horizontal split |
-| `:vsp file` | Vertical split |
-| `Ctrl-h/j/k/l` | Navigate splits |
+| --- | --- |
+| F5 | Save and compile the current C file |
+| F6 | Save, compile and run the current C file |
+| F4 | Remove all binaries for the current exercise |
 
----
+To keep the shortcuts, run `realpath scripts/knr.vim` in the terminal.
+Add `source ` followed by the printed path to your `~/.vimrc`.
+For example, if you cloned into your home directory, use
 
-## Git Tips
-
-```bash
-# Commit a single exercise
-git add ch-01/ex-1-1/
-git commit -m "ch01: ex-1-1 — hello world"
-
-# Good commit message format
-# ch01: ex-1-6 — verify EOF, positive, negative returns
-# ch02: ex-2-3 — htoi hex-to-integer conversion
-
-# Push
-git push origin main
+```vim
+source ~/knr-c-solutions/scripts/knr.vim
 ```
 
----
+**Before running [setup.sh](scripts/setup.sh)**, review the script. It installs
+Ubuntu packages and Vim plugins and overwrites `~/.vimrc` with the bundled
+[configuration](.vimrc). Skip it if you want to keep your existing settings.
 
-## Debugging with GDB
+## Add an exercise
 
-```bash
-cd ch-01/ex-1-1
-make              # -g flag keeps debug symbols
-gdb bin/ex-1-1
-
-(gdb) break main  # set breakpoint at main
-(gdb) run         # start
-(gdb) next        # step over
-(gdb) print x     # inspect variable
-(gdb) quit
-```
-
-## Memory checking with Valgrind
+Choose an unused exercise number. For example, to start Chapter 2, Exercise 1,
+on your own branch, run
 
 ```bash
-valgrind --leak-check=full bin/ex-1-1
+bash scripts/new-exercise.sh 2 1
+vim ch-02/ex-2-1/src/ex-2-1.c
 ```
 
----
+The [generator](scripts/new-exercise.sh) creates the Makefiles and a starter
+file. Use positive numbers without leading zeros. If the exercise already
+exists, open its source directly. The generator leaves existing work alone.
+
+1. Replace the description and author placeholders. Write your solution.
+2. Follow the [formatting rules](.clang-format). Use tabs displayed at eight
+   columns, a 79-column limit, function braces on a new line and control
+   statement braces on the same line.
+3. Format the file, run the program and check the output against your own examples.
+
+```bash
+clang-format -i ch-02/ex-2-1/src/ex-2-1.c
+make -C ch-02/ex-2-1 run
+```
+
+4. Add the completed exercise to the chapter index and update the progress count.
+   Stage only the relevant files, including the chapter Makefile for a new chapter.
+
+```bash
+git add ch-02/Makefile ch-02/ex-2-1/ README.md
+git diff --cached
+```
+
+5. Review the changes, then commit with a short description. For example,
+   `ch01: ex-1-9 — replace consecutive spaces with one space`.
 
 ## Contributing
 
-Found a better solution or a bug?
-
-1. Fork the repo
-2. Create a branch: `git checkout -b fix/ex-1-6`
-3. Commit your changes
-4. Open a Pull Request with a clear description
-
-Please keep solutions self-contained and match the existing code style.
-
----
-
-## Resources
-
-| Resource | Link |
-|---|---|
-| K&R (buy/find the book) | [Amazon](https://www.amazon.com/Programming-Language-2nd-Brian-Kernighan/dp/0131103628) |
-| C99 Standard Reference | [cppreference.com](https://en.cppreference.com/w/c) |
-| GCC Docs | [gcc.gnu.org](https://gcc.gnu.org/onlinedocs/) |
-| Beej's Guide to C | [beej.us/guide/bgc](https://beej.us/guide/bgc/) |
-| Vim Tutorial | `vimtutor` (run in terminal) |
-
----
-
-*Built with ♦ and patience — one exercise at a time.*
+Found a bug? Open an issue with the exercise number, command, input, expected
+output and actual output. For a pull request, keep the change focused on one
+exercise or tool and explain how you tested it.

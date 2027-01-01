@@ -8,7 +8,7 @@
 #   make help         — show this message
 # =============================================================================
 
-CHAPTERS := $(wildcard ch-*/.)
+CHAPTERS := $(patsubst %/.,%,$(wildcard ch-*/.))
 
 .PHONY: all clean help $(CHAPTERS)
 
@@ -21,10 +21,6 @@ clean:
 	@for ch in $(CHAPTERS); do \
 		$(MAKE) -C $$ch clean; \
 	done
-
-# Convenience targets per chapter
-ch-%:
-	$(MAKE) -C ch-$* all
 
 help:
 	@echo ""
